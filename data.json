@@ -2,14 +2,7 @@
   "categories": {
     "arabic_series": {
       "title": "مسلسلات عربي",
-      "shows": {
-        "s4n9649": {
-          "id": "s4n9649",
-          "title": "عنبر",
-          "poster": "",
-          "episodes": []
-        }
-      }
+      "shows": {}
     },
     "foreign_series": {
       "title": "مسلسلات أجنبي",
