@@ -7,218 +7,42 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-    body {
-      margin: 0;
-      background: #0d1017;
-      color: #f3f4f6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      background: #151923;
-      padding: 15px;
-      text-align: center;
-      border-bottom: 1px solid #252b3b;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .brand {
-      font-size: 21px;
-      font-weight: bold;
-      color: #f59e0b;
-      letter-spacing: 0.5px;
-    }
-    main {
-      flex: 1;
-      padding: 15px;
-      max-width: 680px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 10px;
-    }
-    .section-title {
-      font-size: 15px;
-      color: #cbd5e1;
-      font-weight: bold;
-    }
-    .back-btn {
-      background: #232938;
-      color: #f8fafc;
-      border: 1px solid #334155;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .cat-card {
-      background: #161b26;
-      border: 1px solid #262e40;
-      border-radius: 12px;
-      padding: 18px 12px;
-      text-align: center;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .cat-card:hover {
-      border-color: #f59e0b;
-      background: #1c2230;
-    }
-    .show-card {
-      background: #161b26;
-      border: 1px solid #262e40;
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: 0.15s;
-    }
+    body { margin: 0; background: #0d1017; color: #f3f4f6; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: #151923; padding: 15px; text-align: center; border-bottom: 1px solid #252b3b; position: sticky; top: 0; z-index: 10; }
+    .brand { font-size: 21px; font-weight: bold; color: #f59e0b; letter-spacing: 0.5px; }
+    main { flex: 1; padding: 15px; max-width: 680px; width: 100%; margin: 0 auto; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+    .section-title { font-size: 15px; color: #cbd5e1; font-weight: bold; }
+    .back-btn { background: #232938; color: #f8fafc; border: 1px solid #334155; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .cat-card { background: #161b26; border: 1px solid #262e40; border-radius: 12px; padding: 18px 12px; text-align: center; font-weight: bold; font-size: 15px; cursor: pointer; transition: 0.15s; }
+    .cat-card:hover { border-color: #f59e0b; background: #1c2230; }
+    .show-card { background: #161b26; border: 1px solid #262e40; border-radius: 12px; overflow: hidden; cursor: pointer; transition: 0.15s; }
     .show-card:hover { border-color: #f59e0b; }
-    .poster-box {
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      background: #1f2636;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .poster-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .no-poster {
-      color: #94a3b8;
-      font-size: 13px;
-      padding: 10px;
-      text-align: center;
-    }
-    .show-title {
-      padding: 10px;
-      font-size: 14px;
-      font-weight: bold;
-      text-align: center;
-    }
-    .show-banner {
-      display: flex;
-      gap: 12px;
-      background: #161b26;
-      border: 1px solid #262e40;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 16px;
-      align-items: center;
-    }
-    .show-banner img {
-      width: 78px;
-      height: 112px;
-      object-fit: cover;
-      border-radius: 8px;
-      flex-shrink: 0;
-    }
-    .episodes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .ep-btn {
-      background: #161b26;
-      border: 1px solid #2c3549;
-      color: #f1f5f9;
-      padding: 11px 8px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-      text-align: center;
-    }
-    .ep-btn:hover, .ep-btn.active {
-      border-color: #f59e0b;
-      background: #232938;
-      color: #fbbf24;
-    }
-    .qualities-box {
-      background: #161b26;
-      border: 1px solid #262e40;
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 10px;
-    }
-    .qualities-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .q-btn {
-      background: #f59e0b;
-      color: #111827;
-      border: none;
-      padding: 11px 8px;
-      border-radius: 10px;
-      font-weight: bold;
-      font-size: 14px;
-      cursor: pointer;
-    }
+    .poster-box { width: 100%; aspect-ratio: 2 / 3; background: #1f2636; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .poster-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .no-poster { color: #94a3b8; font-size: 13px; padding: 10px; text-align: center; grid-column: 1 / -1; }
+    .show-title { padding: 10px; font-size: 14px; font-weight: bold; text-align: center; }
+    .show-banner { display: flex; gap: 12px; background: #161b26; border: 1px solid #262e40; border-radius: 12px; padding: 12px; margin-bottom: 16px; align-items: center; }
+    .show-banner img { width: 78px; height: 112px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+    .episodes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .ep-btn { background: #161b26; border: 1px solid #2c3549; color: #f1f5f9; padding: 11px 8px; border-radius: 10px; font-size: 13px; font-weight: bold; cursor: pointer; text-align: center; }
+    .ep-btn:hover, .ep-btn.active { border-color: #f59e0b; background: #232938; color: #fbbf24; }
+    .qualities-box { background: #161b26; border: 1px solid #262e40; border-radius: 12px; padding: 14px; margin-top: 10px; }
+    .qualities-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .q-btn { background: #f59e0b; color: #111827; border: none; padding: 11px 8px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; }
     .q-btn:hover { background: #fbbf24; }
-    .toast {
-      display: none;
-      background: #064e3b;
-      border: 1px solid #10b981;
-      color: #ecfdf5;
-      padding: 14px;
-      border-radius: 12px;
-      margin: 0 15px 15px;
-      text-align: center;
-      line-height: 1.7;
-    }
-    .open-bot-btn {
-      display: inline-block;
-      margin-top: 10px;
-      background: #10b981;
-      color: #06281e;
-      padding: 9px 16px;
-      border-radius: 9px;
-      font-weight: bold;
-      text-decoration: none;
-    }
-    footer {
-      background: #151923;
-      border-top: 1px solid #252b3b;
-      padding: 14px;
-      text-align: center;
-      font-size: 13px;
-      color: #94a3b8;
-    }
-    footer a {
-      color: #38bdf8;
-      text-decoration: none;
-      font-weight: bold;
-    }
+    .toast { display: none; background: #064e3b; border: 1px solid #10b981; color: #ecfdf5; padding: 14px; border-radius: 12px; margin: 0 15px 15px; text-align: center; line-height: 1.7; }
+    .toast.error { background: #450a0a; border-color: #ef4444; color: #fee2e2; }
+    .open-bot-btn { display: inline-block; margin-top: 10px; background: #10b981; color: #06281e; padding: 9px 16px; border-radius: 9px; font-weight: bold; text-decoration: none; }
+    footer { background: #151923; border-top: 1px solid #252b3b; padding: 14px; text-align: center; font-size: 13px; color: #94a3b8; }
+    footer a { color: #38bdf8; text-decoration: none; font-weight: bold; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">R_Cima_Vip</div>
-  </header>
+  <header><div class="brand">R_Cima_Vip</div></header>
 
-  <main id="app"></main>
+  <main id="app"><div class="no-poster">جاري التحميل...</div></main>
   <div id="toast" class="toast"></div>
 
   <footer>
@@ -227,37 +51,45 @@
   </footer>
 
   <script>
-    // غيّر BOT_USERNAME ليوزرنيم البوت بتاعك بدون @
     const BOT_USERNAME = "Rcima_bot";
-    const DATA_URL = "./data.json";
+    // الرابط الأول: GitHub Pages، والثاني احتياطي من raw
+    const DATA_URLS = [
+      "./data.json",
+      "https://raw.githubusercontent.com/Radwan226/movis-Telegram/main/data.json"
+    ];
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    if (tg) { tg.ready(); tg.expand(); }
 
     let db = null;
-    let state = {
-      view: "categories",
-      catKey: null,
-      showId: null,
-      selectedEpIdx: null
-    };
+    let state = { view: "categories", catKey: null, showId: null, selectedEpIdx: null };
 
     const appEl = document.getElementById("app");
     const toastEl = document.getElementById("toast");
 
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+      ));
+    }
+
     function hideToast() {
       toastEl.style.display = "none";
+      toastEl.className = "toast";
       toastEl.innerHTML = "";
+    }
+
+    function showError(msg) {
+      toastEl.className = "toast error";
+      toastEl.innerHTML = msg;
+      toastEl.style.display = "block";
     }
 
     function showFallbackNotice(showTitle, epName, quality, startParam) {
       const botLink = `https://t.me/${BOT_USERNAME}?start=${encodeURIComponent(startParam)}`;
+      toastEl.className = "toast";
       toastEl.innerHTML =
-        `✅ <strong>تم الإرسال في الشات</strong><br>` +
-        `تم تجهيز طلب: <strong>${showTitle}</strong> — <strong>${epName}</strong> (${quality})<br>` +
+        `✅ تم تجهيز طلب: <strong>${esc(showTitle)}</strong> — <strong>${esc(epName)}</strong> (${esc(quality)})<br>` +
         `<a class="open-bot-btn" href="${botLink}" target="_blank">📩 افتح البوت لاستلام الحلقة</a>`;
       toastEl.style.display = "block";
     }
@@ -270,21 +102,38 @@
       showFallbackNotice(showTitle, epName, quality, startParam);
     }
 
+    function qualityRank(name) {
+      const n = parseInt(String(name).replace(/\D/g, ""), 10);
+      return isNaN(n) ? 99999 : n;
+    }
+
+    async function fetchJson(url) {
+      const sep = url.includes("?") ? "&" : "?";
+      const res = await fetch(`${url}${sep}v=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    }
+
     async function loadDB() {
-      try {
-        const res = await fetch(`${DATA_URL}?v=${Date.now()}`);
-        db = await res.json();
-      } catch (e) {
-        db = {
-          categories: {
-            arabic_series: { title: "مسلسلات عربي", shows: {} },
-            foreign_series: { title: "مسلسلات أجنبي", shows: {} },
-            anime: { title: "أنمي", shows: {} },
-            cartoons: { title: "أفلام كرتون", shows: {} },
-            arabic_movies: { title: "أفلام عربي", shows: {} },
-            foreign_movies: { title: "أفلام أجنبي", shows: {} }
-          }
-        };
+      let lastErr = null;
+      for (const url of DATA_URLS) {
+        try {
+          db = await fetchJson(url);
+          if (db && db.categories) break;
+        } catch (e) { lastErr = e; db = null; }
+      }
+      if (!db || !db.categories) {
+        db = { categories: {
+          arabic_series: { title: "مسلسلات عربي", shows: {} },
+          foreign_series: { title: "مسلسلات أجنبي", shows: {} },
+          anime: { title: "أنمي", shows: {} },
+          cartoons: { title: "أفلام كرتون", shows: {} },
+          arabic_movies: { title: "أفلام عربي", shows: {} },
+          foreign_movies: { title: "أفلام أجنبي", shows: {} }
+        } };
+        render();
+        showError("تعذر تحميل البيانات، حاول مرة أخرى بعد قليل." + (lastErr ? `<br><small>${esc(lastErr.message)}</small>` : ""));
+        return;
       }
       render();
     }
@@ -297,14 +146,14 @@
         appEl.innerHTML = `<div class="top-bar"><span class="section-title">اختر القسم</span></div><div class="grid-2" id="catGrid"></div>`;
         const grid = document.getElementById("catGrid");
         Object.entries(db.categories).forEach(([key, cat]) => {
-          const btn = document.createElement("div");
-          btn.className = "cat-card";
-          btn.textContent = cat.title;
-          btn.onclick = () => {
+          const el = document.createElement("div");
+          el.className = "cat-card";
+          el.textContent = cat.title;
+          el.onclick = () => {
             state = { view: "shows", catKey: key, showId: null, selectedEpIdx: null };
             render();
           };
-          grid.appendChild(btn);
+          grid.appendChild(el);
         });
       }
 
@@ -314,11 +163,10 @@
 
         appEl.innerHTML = `
           <div class="top-bar">
-            <span class="section-title">${cat.title}</span>
+            <span class="section-title">${esc(cat.title)}</span>
             <button class="back-btn" id="backCats">الأقسام</button>
           </div>
-          <div class="grid-2" id="showsGrid"></div>
-        `;
+          <div class="grid-2" id="showsGrid"></div>`;
         document.getElementById("backCats").onclick = () => {
           state = { view: "categories", catKey: null, showId: null, selectedEpIdx: null };
           render();
@@ -335,10 +183,9 @@
           card.className = "show-card";
           card.innerHTML = `
             <div class="poster-box">
-              ${show.poster ? `<img src="${show.poster}" alt="${show.title}" />` : `<div class="no-poster">${show.title}</div>`}
+              ${show.poster ? `<img src="${esc(show.poster)}" alt="${esc(show.title)}" />` : `<div class="no-poster">${esc(show.title)}</div>`}
             </div>
-            <div class="show-title">${show.title}</div>
-          `;
+            <div class="show-title">${esc(show.title)}</div>`;
           card.onclick = () => {
             state = { view: "episodes", catKey: state.catKey, showId: show.id, selectedEpIdx: null };
             render();
@@ -354,22 +201,19 @@
 
         appEl.innerHTML = `
           <div class="top-bar">
-            <span class="section-title">${cat.title}</span>
+            <span class="section-title">${esc(cat.title)}</span>
             <button class="back-btn" id="backShows">رجوع للأعمال</button>
           </div>
-
           <div class="show-banner">
-            ${show.poster ? `<img src="${show.poster}" alt="${show.title}" />` : ""}
+            ${show.poster ? `<img src="${esc(show.poster)}" alt="${esc(show.title)}" />` : ""}
             <div>
-              <div style="font-size:17px;font-weight:bold;margin-bottom:6px;">${show.title}</div>
+              <div style="font-size:17px;font-weight:bold;margin-bottom:6px;">${esc(show.title)}</div>
               <div style="font-size:13px;color:#94a3b8;">اختر الحلقة ثم اختر الجودة لإرسالها في شات البوت</div>
             </div>
           </div>
-
-          <div class="section-title" style="margin-bottom:10px;">الحلقات</div>
+          <div class="section-title" style="margin-bottom:10px;">الحلقات (${episodes.length})</div>
           <div class="episodes-grid" id="epsGrid"></div>
-          <div id="qualitiesArea"></div>
-        `;
+          <div id="qualitiesArea"></div>`;
 
         document.getElementById("backShows").onclick = () => {
           state = { view: "shows", catKey: state.catKey, showId: null, selectedEpIdx: null };
@@ -383,15 +227,14 @@
         }
 
         episodes.forEach((ep, idx) => {
-          const btn = document.createElement("button");
-          btn.className = `ep-btn ${state.selectedEpIdx === idx ? "active" : ""}`;
-          btn.textContent = ep.name;
-          btn.onclick = () => {
+          const b = document.createElement("button");
+          b.className = `ep-btn ${state.selectedEpIdx === idx ? "active" : ""}`;
+          b.textContent = ep.name;
+          b.onclick = () => {
             state.selectedEpIdx = idx;
             render();
-            renderQualities(show, ep, idx);
           };
-          epsGrid.appendChild(btn);
+          epsGrid.appendChild(b);
         });
 
         if (state.selectedEpIdx !== null && episodes[state.selectedEpIdx]) {
@@ -402,25 +245,28 @@
 
     function renderQualities(show, ep, epIdx) {
       const qArea = document.getElementById("qualitiesArea");
-      const qEntries = Object.entries(ep.qualities || {});
+      const qEntries = Object.keys(ep.qualities || {}).sort((a, b) => qualityRank(a) - qualityRank(b));
 
       qArea.innerHTML = `
         <div class="qualities-box">
-          <div style="font-size:14px;font-weight:bold;">اختر الجودة لـ (${ep.name}):</div>
+          <div style="font-size:14px;font-weight:bold;">اختر الجودة لـ (${esc(ep.name)}):</div>
           <div class="qualities-list" id="qList"></div>
-        </div>
-      `;
+        </div>`;
 
       const qList = document.getElementById("qList");
-      qEntries.forEach(([qualityName]) => {
-        const btn = document.createElement("button");
-        btn.className = "q-btn";
-        btn.textContent = qualityName;
-        btn.onclick = () => {
+      if (qEntries.length === 0) {
+        qList.innerHTML = `<div class="no-poster">لا توجد جودات لهذه الحلقة.</div>`;
+        return;
+      }
+      qEntries.forEach(qualityName => {
+        const b = document.createElement("button");
+        b.className = "q-btn";
+        b.textContent = qualityName;
+        b.onclick = () => {
           const startParam = `get_${state.catKey}_${show.id}_${epIdx}_${qualityName}`;
           requestQuality(show.title, ep.name, qualityName, startParam);
         };
-        qList.appendChild(btn);
+        qList.appendChild(b);
       });
     }
 
