@@ -2,7 +2,14 @@
   "categories": {
     "arabic_series": {
       "title": "مسلسلات عربي",
-      "shows": {}
+      "shows": {
+        "bde90a5f": {
+          "id": "bde90a5f",
+          "title": "عنبر الموت",
+          "poster": "",
+          "episodes": []
+        }
+      }
     },
     "foreign_series": {
       "title": "مسلسلات أجنبي",
