@@ -2,7 +2,14 @@
   "categories": {
     "arabic_series": {
       "title": "مسلسلات عربي",
-      "shows": {}
+      "shows": {
+        "s1x5137": {
+          "id": "s1x5137",
+          "title": "عنبر الموت",
+          "poster": "",
+          "episodes": []
+        }
+      }
     },
     "foreign_series": {
       "title": "مسلسلات أجنبي",
