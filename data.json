@@ -7,7 +7,16 @@
           "id": "bde90a5f",
           "title": "عنبر الموت",
           "poster": "",
-          "episodes": []
+          "episodes": [
+            {
+              "name": "الحلقة 1",
+              "qualities": {
+                "360p": 2,
+                "480p": 3,
+                "720p": 4
+              }
+            }
+          ]
         }
       }
     },
