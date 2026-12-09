@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R_Cima_Vip</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: #0f1117;
+      color: #f3f4f6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #171a23;
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid #262b38;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+      color: #f59e0b;
+      letter-spacing: 0.5px;
+    }
+    main {
+      flex: 1;
+      padding: 16px;
+      max-width: 600px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: 15px;
+      color: #9ca3af;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .back-btn {
+      background: #252a37;
+      color: #e5e7eb;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .card {
+      background: #181c26;
+      border: 1px solid #262b38;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .card:hover { border-color: #f59e0b; }
+    .card-title { font-size: 16px; font-weight: bold; margin-bottom: 4px; }
+    .card-sub { font-size: 13px; color: #9ca3af; }
+    .qualities {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .q-btn {
+      background: #f59e0b;
+      color: #111827;
+      border: none;
+      padding: 11px 8px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .q-btn:hover { background: #fbbf24; }
+    .toast {
+      display: none;
+      background: #065f46;
+      border: 1px solid #10b981;
+      color: #ecfdf5;
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 16px;
+      text-align: center;
+      line-height: 1.6;
+    }
+    footer {
+      background: #171a23;
+      border-top: 1px solid #262b38;
+      padding: 14px;
+      text-align: center;
+      font-size: 13px;
+      color: #9ca3af;
+    }
+    footer a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">R_Cima_Vip</div>
+  </header>
+
+  <main id="app"></main>
+
+  <div id="toast" class="toast"></div>
+
+  <footer>
+    جميع الحقوق محفوظة لـ <strong>Radwan</strong> |
+    <a href="https://t.me/Radwan263" target="_blank">t.me/Radwan263</a>
+  </footer>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    // بيانات تجريبية - هنستبدلها ببيانات مسلسلاتك وحلقاتك
+    const shows = [
+      {
+        id: "show_1",
+        title: "مسلسل تجريبي الأول",
+        info: "موسم 1 • دراما وتشويق",
+        episodes: [
+          { id: "ep_1", name: "الحلقة 1", qualities: ["480p", "720p", "1080p"] },
+          { id: "ep_2", name: "الحلقة 2", qualities: ["480p", "720p", "1080p"] }
+        ]
+      },
+      {
+        id: "show_2",
+        title: "مسلسل تجريبي الثاني",
+        info: "موسم 1 • أكشن",
+        episodes: [
+          { id: "ep_1", name: "الحلقة 1", qualities: ["720p", "1080p"] }
+        ]
+      }
+    ];
+
+    let state = { view: "shows", selectedShow: null, selectedEpisode: null };
+    const appEl = document.getElementById("app");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.innerHTML = msg;
+      toastEl.style.display = "block";
+    }
+
+    function render() {
+      toastEl.style.display = "none";
+
+      if (state.view === "shows") {
+        appEl.innerHTML = `<div class="section-title"><span>اختر المسلسل</span></div>`;
+        shows.forEach(s => {
+          const div = document.createElement("div");
+          div.className = "card";
+          div.innerHTML = `<div class="card-title">${s.title}</div><div class="card-sub">${s.info}</div>`;
+          div.onclick = () => {
+            state = { view: "episodes", selectedShow: s, selectedEpisode: null };
+            render();
+          };
+          appEl.appendChild(div);
+        });
+      }
+
+      else if (state.view === "episodes") {
+        appEl.innerHTML = `
+          <div class="section-title">
+            <span>${state.selectedShow.title} — اختر الحلقة</span>
+            <button class="back-btn" id="backToShows">رجوع</button>
+          </div>
+        `;
+        document.getElementById("backToShows").onclick = () => {
+          state = { view: "shows", selectedShow: null, selectedEpisode: null };
+          render();
+        };
+
+        state.selectedShow.episodes.forEach(ep => {
+          const div = document.createElement("div");
+          div.className = "card";
+          div.innerHTML = `<div class="card-title">${ep.name}</div><div class="card-sub">اضغط لاختيار الجودة</div>`;
+          div.onclick = () => {
+            state.view = "qualities";
+            state.selectedEpisode = ep;
+            render();
+          };
+          appEl.appendChild(div);
+        });
+      }
+
+      else if (state.view === "qualities") {
+        const s = state.selectedShow;
+        const ep = state.selectedEpisode;
+        appEl.innerHTML = `
+          <div class="section-title">
+            <span>${s.title} / ${ep.name} — اختر الجودة</span>
+            <button class="back-btn" id="backToEps">رجوع</button>
+          </div>
+          <div class="card">
+            <div class="card-title">الجودات المتاحة</div>
+            <div class="qualities" id="qList"></div>
+          </div>
+        `;
+        document.getElementById("backToEps").onclick = () => {
+          state.view = "episodes";
+          state.selectedEpisode = null;
+          render();
+        };
+
+        const qList = document.getElementById("qList");
+        ep.qualities.forEach(q => {
+          const btn = document.createElement("button");
+          btn.className = "q-btn";
+          btn.textContent = q;
+          btn.onclick = () => sendSelection(s.id, ep.id, q, `${s.title} - ${ep.name} (${q})`);
+          qList.appendChild(btn);
+        });
+      }
+    }
+
+    function sendSelection(showId, epId, quality, label) {
+      const payload = JSON.stringify({
+        action: "request_episode",
+        show_id: showId,
+        episode_id: epId,
+        quality: quality
+      });
+
+      // إرسال البيانات للبوت لو مفتوح من داخل تليجرام
+      if (tg && tg.sendData) {
+        tg.sendData(payload);
+      }
+
+      showToast(
+        `✅ <strong>تم الإرسال في الشات</strong><br>` +
+        `تم إرسال طلب: <strong>${label}</strong> إلى البوت. افتح شات البوت في تليجرام لاستلام الحلقة.`
+      );
+    }
+
+    render();
+  </script>
+</body>
+</html>
