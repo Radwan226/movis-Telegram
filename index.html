@@ -9,64 +9,158 @@
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
     body {
       margin: 0;
-      background: #0f1117;
+      background: #0d1017;
       color: #f3f4f6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
     header {
-      background: #171a23;
-      padding: 16px;
+      background: #151923;
+      padding: 15px;
       text-align: center;
-      border-bottom: 1px solid #262b38;
+      border-bottom: 1px solid #252b3b;
       position: sticky;
       top: 0;
       z-index: 10;
     }
     .brand {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: bold;
       color: #f59e0b;
       letter-spacing: 0.5px;
     }
     main {
       flex: 1;
-      padding: 16px;
-      max-width: 600px;
+      padding: 15px;
+      max-width: 680px;
       width: 100%;
       margin: 0 auto;
     }
-    .section-title {
-      font-size: 15px;
-      color: #9ca3af;
-      margin-bottom: 12px;
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+    .section-title {
+      font-size: 15px;
+      color: #cbd5e1;
+      font-weight: bold;
     }
     .back-btn {
-      background: #252a37;
-      color: #e5e7eb;
-      border: none;
+      background: #232938;
+      color: #f8fafc;
+      border: 1px solid #334155;
       padding: 6px 12px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 13px;
     }
-    .card {
-      background: #181c26;
-      border: 1px solid #262b38;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .cat-card {
+      background: #161b26;
+      border: 1px solid #262e40;
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 18px 12px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 15px;
       cursor: pointer;
       transition: 0.15s;
     }
-    .card:hover { border-color: #f59e0b; }
-    .card-title { font-size: 16px; font-weight: bold; margin-bottom: 4px; }
-    .card-sub { font-size: 13px; color: #9ca3af; }
-    .qualities {
+    .cat-card:hover {
+      border-color: #f59e0b;
+      background: #1c2230;
+    }
+    .show-card {
+      background: #161b26;
+      border: 1px solid #262e40;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .show-card:hover { border-color: #f59e0b; }
+    .poster-box {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: #1f2636;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .no-poster {
+      color: #94a3b8;
+      font-size: 13px;
+      padding: 10px;
+      text-align: center;
+    }
+    .show-title {
+      padding: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .show-banner {
+      display: flex;
+      gap: 12px;
+      background: #161b26;
+      border: 1px solid #262e40;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .show-banner img {
+      width: 78px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .episodes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .ep-btn {
+      background: #161b26;
+      border: 1px solid #2c3549;
+      color: #f1f5f9;
+      padding: 11px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+    }
+    .ep-btn:hover, .ep-btn.active {
+      border-color: #f59e0b;
+      background: #232938;
+      color: #fbbf24;
+    }
+    .qualities-box {
+      background: #161b26;
+      border: 1px solid #262e40;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .qualities-list {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
@@ -85,22 +179,32 @@
     .q-btn:hover { background: #fbbf24; }
     .toast {
       display: none;
-      background: #065f46;
+      background: #064e3b;
       border: 1px solid #10b981;
       color: #ecfdf5;
       padding: 14px;
       border-radius: 12px;
-      margin-top: 16px;
+      margin-top: 14px;
       text-align: center;
-      line-height: 1.6;
+      line-height: 1.7;
+    }
+    .open-bot-btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: #10b981;
+      color: #06281e;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-weight: bold;
+      text-decoration: none;
     }
     footer {
-      background: #171a23;
-      border-top: 1px solid #262b38;
+      background: #151923;
+      border-top: 1px solid #252b3b;
       padding: 14px;
       text-align: center;
       font-size: 13px;
-      color: #9ca3af;
+      color: #94a3b8;
     }
     footer a {
       color: #38bdf8;
@@ -115,7 +219,6 @@
   </header>
 
   <main id="app"></main>
-
   <div id="toast" class="toast"></div>
 
   <footer>
@@ -124,134 +227,211 @@
   </footer>
 
   <script>
+    // غيّر BOT_USERNAME ليوزرنيم البوت بتاعك بدون @
+    const BOT_USERNAME = "YourBotUsername";
+    const DATA_URL = "./data.json";
+
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       tg.ready();
       tg.expand();
     }
 
-    // بيانات تجريبية - هنستبدلها ببيانات مسلسلاتك وحلقاتك
-    const shows = [
-      {
-        id: "show_1",
-        title: "مسلسل تجريبي الأول",
-        info: "موسم 1 • دراما وتشويق",
-        episodes: [
-          { id: "ep_1", name: "الحلقة 1", qualities: ["480p", "720p", "1080p"] },
-          { id: "ep_2", name: "الحلقة 2", qualities: ["480p", "720p", "1080p"] }
-        ]
-      },
-      {
-        id: "show_2",
-        title: "مسلسل تجريبي الثاني",
-        info: "موسم 1 • أكشن",
-        episodes: [
-          { id: "ep_1", name: "الحلقة 1", qualities: ["720p", "1080p"] }
-        ]
-      }
-    ];
+    let db = null;
+    let state = {
+      view: "categories", // categories | shows | episodes
+      catKey: null,
+      showId: null,
+      selectedEpIdx: null
+    };
 
-    let state = { view: "shows", selectedShow: null, selectedEpisode: null };
     const appEl = document.getElementById("app");
     const toastEl = document.getElementById("toast");
 
-    function showToast(msg) {
-      toastEl.innerHTML = msg;
+    function hideToast() {
+      toastEl.style.display = "none";
+      toastEl.innerHTML = "";
+    }
+
+    function showSentNotice(showTitle, epName, quality, startParam) {
+      const botLink = `https://t.me/${BOT_USERNAME}?start=${encodeURIComponent(startParam)}`;
+      toastEl.innerHTML =
+        `✅ <strong>تم الإرسال في الشات</strong><br>` +
+        `تم تجهيز طلب: <strong>${showTitle}</strong> — <strong>${epName}</strong> (${quality})<br>` +
+        `<a class="open-bot-btn" href="${botLink}" target="_blank">📩 افتح البوت لاستلام الحلقة</a>`;
       toastEl.style.display = "block";
     }
 
-    function render() {
-      toastEl.style.display = "none";
+    async function loadDB() {
+      try {
+        const res = await fetch(`${DATA_URL}?v=${Date.now()}`);
+        db = await res.json();
+      } catch (e) {
+        // بيانات افتراضية في حال عدم وجود data.json بعد
+        db = {
+          categories: {
+            arabic_series: {
+              title: "مسلسلات عربي",
+              shows: {
+                s_example: {
+                  id: "s_example",
+                  title: "عنبر الموت",
+                  poster: "",
+                  episodes: [
+                    { name: "الحلقة 1", qualities: { "480p": 101, "720p": 102, "1080p": 103 } }
+                  ]
+                }
+              }
+            },
+            foreign_series: { title: "مسلسلات أجنبي", shows: {} },
+            anime: { title: "أنمي", shows: {} },
+            cartoons: { title: "أفلام كرتون", shows: {} },
+            arabic_movies: { title: "أفلام عربي", shows: {} },
+            foreign_movies: { title: "أفلام أجنبي", shows: {} }
+          }
+        };
+      }
+      render();
+    }
 
-      if (state.view === "shows") {
-        appEl.innerHTML = `<div class="section-title"><span>اختر المسلسل</span></div>`;
-        shows.forEach(s => {
-          const div = document.createElement("div");
-          div.className = "card";
-          div.innerHTML = `<div class="card-title">${s.title}</div><div class="card-sub">${s.info}</div>`;
-          div.onclick = () => {
-            state = { view: "episodes", selectedShow: s, selectedEpisode: null };
+    function render() {
+      hideToast();
+      if (!db || !db.categories) return;
+
+      if (state.view === "categories") {
+        appEl.innerHTML = `<div class="top-bar"><span class="section-title">اختر القسم</span></div><div class="grid-2" id="catGrid"></div>`;
+        const grid = document.getElementById("catGrid");
+        Object.entries(db.categories).forEach(([key, cat]) => {
+          const btn = document.createElement("div");
+          btn.className = "cat-card";
+          btn.textContent = cat.title;
+          btn.onclick = () => {
+            state = { view: "shows", catKey: key, showId: null, selectedEpIdx: null };
             render();
           };
-          appEl.appendChild(div);
+          grid.appendChild(btn);
+        });
+      }
+
+      else if (state.view === "shows") {
+        const cat = db.categories[state.catKey];
+        const showsObj = cat.shows || {};
+        const showList = Object.values(showsObj);
+
+        appEl.innerHTML = `
+          <div class="top-bar">
+            <span class="section-title">${cat.title}</span>
+            <button class="back-btn" id="backCats">الأقسام</button>
+          </div>
+          <div class="grid-2" id="showsGrid"></div>
+        `;
+        document.getElementById("backCats").onclick = () => {
+          state = { view: "categories", catKey: null, showId: null, selectedEpIdx: null };
+          render();
+        };
+
+        const grid = document.getElementById("showsGrid");
+        if (showList.length === 0) {
+          grid.innerHTML = `<div class="no-poster">لا توجد أعمال مضافة في هذا القسم حالياً.</div>`;
+          return;
+        }
+
+        showList.forEach(show => {
+          const card = document.createElement("div");
+          card.className = "show-card";
+          card.innerHTML = `
+            <div class="poster-box">
+              ${show.poster ? `<img src="${show.poster}" alt="${show.title}" />` : `<div class="no-poster">${show.title}</div>`}
+            </div>
+            <div class="show-title">${show.title}</div>
+          `;
+          card.onclick = () => {
+            state = { view: "episodes", catKey: state.catKey, showId: show.id, selectedEpIdx: null };
+            render();
+          };
+          grid.appendChild(card);
         });
       }
 
       else if (state.view === "episodes") {
+        const cat = db.categories[state.catKey];
+        const show = cat.shows[state.showId];
+        const episodes = show.episodes || [];
+
         appEl.innerHTML = `
-          <div class="section-title">
-            <span>${state.selectedShow.title} — اختر الحلقة</span>
-            <button class="back-btn" id="backToShows">رجوع</button>
+          <div class="top-bar">
+            <span class="section-title">${cat.title}</span>
+            <button class="back-btn" id="backShows">رجوع للأعمال</button>
           </div>
+
+          <div class="show-banner">
+            ${show.poster ? `<img src="${show.poster}" alt="${show.title}" />` : ""}
+            <div>
+              <div style="font-size:17px;font-weight:bold;margin-bottom:6px;">${show.title}</div>
+              <div style="font-size:13px;color:#94a3b8;">اختر الحلقة ثم اختر الجودة لإرسالها في شات البوت</div>
+            </div>
+          </div>
+
+          <div class="section-title" style="margin-bottom:10px;">الحلقات</div>
+          <div class="episodes-grid" id="epsGrid"></div>
+          <div id="qualitiesArea"></div>
         `;
-        document.getElementById("backToShows").onclick = () => {
-          state = { view: "shows", selectedShow: null, selectedEpisode: null };
+
+        document.getElementById("backShows").onclick = () => {
+          state = { view: "shows", catKey: state.catKey, showId: null, selectedEpIdx: null };
           render();
         };
 
-        state.selectedShow.episodes.forEach(ep => {
-          const div = document.createElement("div");
-          div.className = "card";
-          div.innerHTML = `<div class="card-title">${ep.name}</div><div class="card-sub">اضغط لاختيار الجودة</div>`;
-          div.onclick = () => {
-            state.view = "qualities";
-            state.selectedEpisode = ep;
-            render();
-          };
-          appEl.appendChild(div);
-        });
-      }
+        const epsGrid = document.getElementById("epsGrid");
+        if (episodes.length === 0) {
+          epsGrid.innerHTML = `<div class="no-poster">لا توجد حلقات مضافة بعد.</div>`;
+          return;
+        }
 
-      else if (state.view === "qualities") {
-        const s = state.selectedShow;
-        const ep = state.selectedEpisode;
-        appEl.innerHTML = `
-          <div class="section-title">
-            <span>${s.title} / ${ep.name} — اختر الجودة</span>
-            <button class="back-btn" id="backToEps">رجوع</button>
-          </div>
-          <div class="card">
-            <div class="card-title">الجودات المتاحة</div>
-            <div class="qualities" id="qList"></div>
-          </div>
-        `;
-        document.getElementById("backToEps").onclick = () => {
-          state.view = "episodes";
-          state.selectedEpisode = null;
-          render();
-        };
-
-        const qList = document.getElementById("qList");
-        ep.qualities.forEach(q => {
+        episodes.forEach((ep, idx) => {
           const btn = document.createElement("button");
-          btn.className = "q-btn";
-          btn.textContent = q;
-          btn.onclick = () => sendSelection(s.id, ep.id, q, `${s.title} - ${ep.name} (${q})`);
-          qList.appendChild(btn);
+          btn.className = `ep-btn ${state.selectedEpIdx === idx ? "active" : ""}`;
+          btn.textContent = ep.name;
+          btn.onclick = () => {
+            state.selectedEpIdx = idx;
+            render();
+            renderQualities(show, ep, idx);
+          };
+          epsGrid.appendChild(btn);
         });
+
+        if (state.selectedEpIdx !== null && episodes[state.selectedEpIdx]) {
+          renderQualities(show, episodes[state.selectedEpIdx], state.selectedEpIdx);
+        }
       }
     }
 
-    function sendSelection(showId, epId, quality, label) {
-      const payload = JSON.stringify({
-        action: "request_episode",
-        show_id: showId,
-        episode_id: epId,
-        quality: quality
+    function renderQualities(show, ep, epIdx) {
+      const qArea = document.getElementById("qualitiesArea");
+      const qEntries = Object.entries(ep.qualities || {});
+
+      qArea.innerHTML = `
+        <div class="qualities-box">
+          <div style="font-size:14px;font-weight:bold;">اختر الجودة لـ (${ep.name}):</div>
+          <div class="qualities-list" id="qList"></div>
+        </div>
+      `;
+
+      const qList = document.getElementById("qList");
+      qEntries.forEach(([qualityName]) => {
+        const btn = document.createElement("button");
+        btn.className = "q-btn";
+        btn.textContent = qualityName;
+        btn.onclick = () => {
+          // كود الطلب اللي بيقرأه البوت في /start get_<catKey>_<showId>_<epIdx>_<quality>
+          const startParam = `get_${state.catKey}_${show.id}_${epIdx}_${qualityName}`;
+          showSentNotice(show.title, ep.name, qualityName, startParam);
+        };
+        qList.appendChild(btn);
       });
-
-      // إرسال البيانات للبوت لو مفتوح من داخل تليجرام
-      if (tg && tg.sendData) {
-        tg.sendData(payload);
-      }
-
-      showToast(
-        `✅ <strong>تم الإرسال في الشات</strong><br>` +
-        `تم إرسال طلب: <strong>${label}</strong> إلى البوت. افتح شات البوت في تليجرام لاستلام الحلقة.`
-      );
     }
 
-    render();
+    loadDB();
   </script>
 </body>
 </html>
