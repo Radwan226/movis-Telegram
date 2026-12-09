@@ -1,0 +1,28 @@
+{
+  "categories": {
+    "arabic_series": {
+      "title": "مسلسلات عربي",
+      "shows": {}
+    },
+    "foreign_series": {
+      "title": "مسلسلات أجنبي",
+      "shows": {}
+    },
+    "anime": {
+      "title": "أنمي",
+      "shows": {}
+    },
+    "cartoons": {
+      "title": "أفلام كرتون",
+      "shows": {}
+    },
+    "arabic_movies": {
+      "title": "أفلام عربي",
+      "shows": {}
+    },
+    "foreign_movies": {
+      "title": "أفلام أجنبي",
+      "shows": {}
+    }
+  }
+}
